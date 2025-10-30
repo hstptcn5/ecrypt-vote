@@ -161,6 +161,17 @@ contract SecretVote is SepoliaConfig {
         return _proposals[proposalId].voterCount;
     }
 
+    // Grant public decryption permission for tallies so Relayer HTTP publicDecrypt can work
+    function grantPublicDecrypt(uint256 proposalId) external existingProposal(proposalId) {
+        Proposal storage p = _proposals[proposalId];
+        require(msg.sender == p.creator, "only creator");
+        require(!p.finalized, "already finalized");
+        for (uint256 i = 0; i < p.counts.length; i++) {
+            // Fallback approach: allow the zero address as a public sentinel if supported by the relayer
+            FHE.allow(p.counts[i], address(0));
+        }
+    }
+
     function vote(uint256 proposalId, externalEuint32 encryptedIndex, bytes calldata inputProof) external existingProposal(proposalId) {
         Proposal storage p = _proposals[proposalId];
         require(block.timestamp >= p.startTime, "not started");

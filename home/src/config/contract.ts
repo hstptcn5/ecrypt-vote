@@ -1,4 +1,4 @@
-export const SECRET_VOTE_ADDRESS = "0xbBb7dEAeA1D8a518B9E8afeF848f8e412dc5Ae01";
+export const SECRET_VOTE_ADDRESS = "0xd48fEB169a290d53492525f1bbcA7a7B1352D469";
 
 // Import ABI copied from deployments/sepolia/SecretVote.json (abi field)
 // Replace the placeholder array with the real ABI JSON array post-deploy.
